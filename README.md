@@ -177,6 +177,7 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | You live in | The letter quotes | Who takes complaints |
 |---|---|---|
 | California | California Consumer Privacy Act | California Privacy Protection Agency |
+| Indiana | Indiana Consumer Data Protection Act, IC 24-15 | Indiana Attorney General |
 | Another US state | Your state's privacy law | Your state attorney general |
 | Canada, outside Quebec | PIPEDA | Office of the Privacy Commissioner of Canada |
 | Quebec | Law 25 | Commission d'accès à l'information |

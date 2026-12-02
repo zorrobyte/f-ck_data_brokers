@@ -992,7 +992,7 @@ class Case(unittest.TestCase):
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent', 'the request stays open')
 
     def test_setup_asks_again_when_someone_says_they_live_everywhere(self):
-        answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', 'everywhere', 'the moon', '4'])
+        answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', 'everywhere', 'the moon', '5'])
         shown = io.StringIO()
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(shown):
             fdb.do_setup(self.state)
@@ -1518,6 +1518,25 @@ class Case(unittest.TestCase):
         self.assertIn('Data protection complaint', fdb.REGULATOR['uk_gdpr'][1], 'since the Data (Use and Access) Act the ICO asks for the complaint made to the company')
         for address in ('oipc.ab.ca', 'oipc.bc.ca'):
             self.assertIn(address, fdb.REGULATOR['pipeda'][1], 'the provincial Acts apply when the information never left Alberta or British Columbia')
+
+    def test_indiana_gets_its_own_law_citing_ic_24_15_3_1(self):
+        self.person('indiana')
+        fdb.save(self.state)
+        self.assertEqual(fdb.law_of(self.state), 'indiana')
+        self.assertEqual(fdb.DEADLINE_DAYS['indiana'], 45)
+        self.assertIn('IC 24-15-3-1', fdb.LAW_TEXT['indiana'] + fdb.REGULATOR['indiana'][1])
+        self.assertIn('Indiana Code 24-15-3-1', fdb.LAW_TEXT['indiana'])
+        self.assertIn('forty-five (45) days', fdb.LAW_TEXT['indiana'])
+        self.assertIn('targeted advertising', fdb.LAW_TEXT['indiana'])
+        self.assertIn('sale of personal data', fdb.LAW_TEXT['indiana'])
+        self.assertIn('profiling', fdb.LAW_TEXT['indiana'])
+        self.assertIn('Indiana Attorney General', fdb.REGULATOR['indiana'][0])
+        # letter carries the citation and no street address
+        broker = {'name': 'Example Broker LLC', 'email': 'privacy@example.com'}
+        subject, body = fdb.first_letter(self.state['profile'], broker, 'indiana', 'req-indiana1')
+        self.assertIn('Indiana Consumer Data Protection Act', subject + body)
+        self.assertIn('24-15-3-1', body)
+        self.assertIn('Sampleville', body)
 
     def test_a_californian_is_told_about_the_states_own_service(self):
         answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', '1'])
